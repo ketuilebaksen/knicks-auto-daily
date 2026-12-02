@@ -999,7 +999,7 @@ def main():
                                              sgn * rng.randint(-45, 45)))
                     elif PHOTO_FIRST and pool.any() and k % 2 == 1:
                         mix_tally["photo"] += 1
-                        img, zoom_out = FACES.pool_pick(pool, it.get("words") or spread_words(it, para))
+                        img, zoom_out = pool.pick()
                         sgn = -1 if zoom_out else 1
                         photo_segment(img, cut_d, part, caption=cap0,
                                       zoom_out=zoom_out,
@@ -1119,7 +1119,7 @@ def main():
 
                     if kind == "photo":
                         mix_tally["photo"] += 1
-                        img, zoom_out = FACES.pool_pick(pool, it.get("words") or spread_words(it, para))
+                        img, zoom_out = pool.pick()
                         # the drift direction follows the zoom, so a push and
                         # the pull that follows it do not travel the same way
                         sgn = -1 if zoom_out else 1

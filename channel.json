@@ -29,5 +29,9 @@
     "Mike Brown",
     "Leon Rose",
     "James Dolan"
-  ]
+  ],
+  "popups": false,
+  "hook_pages": false,
+  "intro": false,
+  "outro": false
 }

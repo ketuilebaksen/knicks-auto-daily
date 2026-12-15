@@ -33,5 +33,6 @@
   "popups": false,
   "hook_pages": false,
   "intro": false,
-  "outro": false
+  "outro": false,
+  "kenburns": true
 }

@@ -1008,6 +1008,15 @@ def main():
             paras.append((si, sec, para))
 
     seed = video_seed(script, tm, len(paras))
+
+    # Yayin grafikleri (scripts/gfx.py): baslik, isim bandi, rakam karti.
+    # Kapaliysa ya da cizilemezse GFX None kalir, video grafiksiz devam eder.
+    GFX = None
+    try:
+        import gfx as _GFX
+        GFX = _GFX.prepare(script, tm, paras, FPS)
+    except Exception as e:
+        print(f"[assemble] grafikler atlandi ({e})", flush=True)
     rng = random.Random(seed)
     print(f"[assemble] bu videonun karisim tohumu: {seed % 100000}")
     broll = Broll(rng)
@@ -1305,6 +1314,11 @@ def main():
                      "-i", lst, "-c", "copy", seg])
             elif fresh:
                 card_segment(card, dur, i, seg)   # no-broll fallback only
+        if GFX and fresh:
+            try:
+                GFX.burn(seg, i, PRESET, CRF_CUT, FPS)
+            except Exception as e:
+                print(f"[assemble] grafik bindirilemedi ({i}: {e})", flush=True)
         if i % 10 == 0:
             print(f"[assemble] segment {i+1}/{n}", flush=True)
 

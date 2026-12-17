@@ -251,6 +251,9 @@ jobs:
         run: python3 scripts/sfx.py
 
       - name: Assemble
+        # Takilan bir kurgu 5,5 saat beklemesin: 75 dk'da durdurulur.
+        # Normal birlestirme 15-45 dk suruyor.
+        timeout-minutes: 75
         env:
           # sessiz açılış yok: video ilk söylenen kelimeyle başlasın
           INTRO: "0"
